@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Opgangsrapporter</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f5f7;--card:#fff;--text:#1d2330;--muted:#6b7385;--line:#dde1e8;--accent:#1f6feb;--accent-t:#fff;--danger:#c93c3c;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171d;--card:#1e232c;--text:#eef0f4;--muted:#9aa3b5;--line:#323946;--accent:#5b9bff;--accent-t:#0b1220;--danger:#ff7b7b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171d;--card:#1e232c;--text:#eef0f4;--muted:#9aa3b5;--line:#323946;--accent:#5b9bff;--accent-t:#0b1220;--danger:#ff7b7b;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px}
+h1{font-size:28px;margin:0 0 16px}
+button{font:inherit;border:0;border-radius:12px;padding:14px 20px;background:var(--card);color:var(--text);border:1px solid var(--line);cursor:pointer;min-height:48px}
+button.p{background:var(--accent);color:var(--accent-t);border-color:var(--accent);font-weight:600}
+button.d{color:var(--danger)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.sp{flex:1}
+.item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.item .t{flex:1;cursor:pointer}
+.item b{font-size:20px}.muted{color:var(--muted);font-size:15px}
+.opg{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.opg label{font-size:22px;font-weight:700}
+.opg input{font:inherit;font-size:22px;width:140px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;break-inside:avoid}
+.row h2{font-size:19px;margin:0 0 10px}
+textarea{width:100%;min-height:90px;font:inherit;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);resize:vertical}
+.ph{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
+.ph img{width:96px;height:96px;object-fit:cover;border-radius:10px;cursor:pointer;border:1px solid var(--line);transition:transform .15s}
+.ph img:active{transform:scale(.95)}
+.add{position:relative;overflow:hidden}
+.add input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#saved{font-size:15px;color:var(--muted)}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{max-width:94vw;max-height:80vh;border-radius:8px;transform:scale(.85);opacity:0;transition:transform .3s ease,opacity .25s}
+.lb.on img.show{transform:scale(1);opacity:1}
+.lb .b{position:absolute;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:50%;width:56px;height:56px;padding:0;font-size:28px}
+.lb .x{top:calc(16px + env(safe-area-inset-top,0px));right:16px}
+.lb .l{left:12px;top:50%}.lb .r{right:12px;top:50%}
+.lb .c{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;color:#fff;display:flex;gap:14px;justify-content:center;align-items:center}
+.lb .c button{background:rgba(255,255,255,.15);color:#fff;border:0}
+.note{padding:12px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:12px;font-size:16px}
+.warn{border-color:#d9a300;background:rgba(217,163,0,.15)}
+.bad{border-color:var(--danger);background:rgba(201,60,60,.12)}
+.md{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.md .card{background:var(--card);border-radius:16px;padding:20px;max-width:520px;width:100%;max-height:92vh;overflow:auto}
+.md h2{margin:0 0 8px}.md label{display:block;padding:7px 0}
+.md input{width:22px;height:22px;vertical-align:middle;margin-right:8px}
+#bl{max-height:200px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px 12px;margin:6px 0}
+.hide{display:none!important}
+@media print{
+ body{background:#fff;color:#000;font-size:12pt}
+ .noprint,.add,.ph button{display:none!important}
+ .wrap{padding:0;max-width:none}
+ .row,.opg{border:1px solid #999;background:#fff}
+ textarea{border:0;resize:none;background:#fff;color:#000;min-height:0}
+ .opg input{border:0;background:#fff;color:#000}
+ .ph img{width:200px;height:200px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div id="space" class="hide"></div><div id="msg" class="hide"></div>
+ <section id="list">
+  <h1>Opgangsrapporter</h1>
+  <div id="bk" class="hide"></div>
+  <div class="bar"><button class="p" id="new">+ Opret rapport</button><span class="sp"></span><button id="bkb">Sikkerhedskopi</button><button id="rs">Gendan</button><input type="file" id="rf" class="hide"></div>
+  <div id="items"></div><div class="muted" id="size"></div>
+  <p class="muted" id="empty">Ingen rapporter endnu. Tryk på “Opret rapport” for at starte.</p>
+ </section>
+ <section id="edit" class="hide">
+  <div class="bar noprint">
+   <button id="back">← Tilbage</button>
+   <span id="saved"></span><span class="sp"></span>
+   <button id="print">Udskriv / gem som PDF</button>
+   <button class="d" id="del">Slet rapport</button>
+  </div>
+  <div class="opg"><label for="num">Opgang</label><input id="num" inputmode="numeric" placeholder="Nr."></div>
+  <div id="rows"></div>
+ </section>
+</div>
+
+<div class="md hide" id="bm"><div class="card">
+ <h2>Sikkerhedskopi</h2>
+ <div class="muted">Hvad skal med?</div>
+ <label><input type="radio" name="k" value="all" checked>Alt (tekst og billeder)</label>
+ <label><input type="radio" name="k" value="text">Kun rapporter (tekst)</label>
+ <label><input type="radio" name="k" value="photos">Kun billeder</label>
+ <div class="muted">Hvilke opgange?</div>
+ <div id="bl"></div>
+ <div class="muted" id="bs"></div>
+ <div class="bar" style="margin-top:14px"><button class="p" id="bsh">Send / del (mail, Drev …)</button><button id="bdl">Gem på tablet</button><button id="bc">Annullér</button></div>
+</div></div>
+
+<div class="lb" id="lb">
+ <button class="b x" id="lx" aria-label="Luk">✕</button>
+ <button class="b l" id="lp" aria-label="Forrige">‹</button>
+ <img id="li" alt="">
+ <button class="b r" id="ln" aria-label="Næste">›</button>
+ <div class="c"><span id="lc"></span><button id="ld">Slet billede</button></div>
+</div>
+
+<script>
+const LABELS=["2 til venstre","2 til højre","1 til venstre","1 til højre","Stue til venstre","Stue til højre"];
+const $=s=>document.getElementById(s);
+let db=null,mem=[],cur=null,timer=null;
+
+function openDB(){return new Promise(res=>{
+ try{const r=indexedDB.open("opgang-rapporter",1);
+ r.onupgradeneeded=()=>r.result.createObjectStore("r",{keyPath:"id"});
+ r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>res();}catch(e){res()}})}
+function all(){return new Promise(res=>{
+ if(!db)return res(mem.slice());
+ try{const q=db.transaction("r").objectStore("r").getAll();q.onsuccess=()=>res(q.result);q.onerror=()=>res([])}catch(e){res([])}})}
+function put(o){return new Promise(res=>{
+ if(!db){mem=mem.filter(x=>x.id!==o.id);mem.push(o);return res()}
+ try{const t=db.transaction("r","readwrite");t.objectStore("r").put(o);t.oncomplete=()=>res(true);t.onerror=t.onabort=()=>{warnFull();res(false)}}catch(e){warnFull();res(false)}})}
+function rm(id){return new Promise(res=>{
+ if(!db){mem=mem.filter(x=>x.id!==id);return res()}
+ try{const t=db.transaction("r","readwrite");t.objectStore("r").delete(id);t.oncomplete=()=>res()}catch(e){res()}})}
+
+async function showList(){
+ cur=null;$("edit").classList.add("hide");$("list").classList.remove("hide");
+ const rs=(await all()).sort((a,b)=>b.updated-a.updated);
+ $("empty").classList.toggle("hide",rs.length>0);updateBanner(rs.length);checkSpace();
+ $("items").innerHTML="";
+ rs.forEach(r=>{
+  const n=r.rows.reduce((s,x)=>s+x.photos.length,0);
+  const d=document.createElement("div");d.className="item";
+  d.innerHTML='<div class="t"><b></b><div class="muted"></div></div><button>Åbn</button>';
+  d.querySelector("b").textContent="Opgang "+(r.num||"–");
+  d.querySelector(".muted").textContent=new Date(r.updated).toLocaleString("da-DK",{dateStyle:"medium",timeStyle:"short"})+" · "+n+" billede"+(n===1?"":"r");
+  d.querySelector(".t").onclick=d.querySelector("button").onclick=()=>openReport(r);
+  $("items").appendChild(d);
+ });
+}
+
+function openReport(r){
+ cur=r;$("list").classList.add("hide");$("edit").classList.remove("hide");
+ $("num").value=r.num||"";$("saved").textContent="";$("del").textContent="Slet rapport";
+ const box=$("rows");box.innerHTML="";
+ LABELS.forEach((l,i)=>{
+  const row=document.createElement("div");row.className="row";
+  row.innerHTML='<h2></h2><textarea placeholder="Skriv rapport eller note her…"></textarea><div class="ph"><div class="add noprint"><button class="p">📷 Tilføj billede</button><input type="file" accept="image/*" multiple></div></div>';
+  row.querySelector("h2").textContent=l;
+  const ta=row.querySelector("textarea");ta.value=r.rows[i].text;
+  const grow=()=>{ta.style.height="auto";ta.style.height=Math.max(90,ta.scrollHeight)+"px"};
+  ta.oninput=()=>{r.rows[i].text=ta.value;grow();save()};
+  setTimeout(grow,0);
+  row.querySelector("input").onchange=async e=>{
+   for(const f of e.target.files){try{r.rows[i].photos.push(await shrink(f))}catch(x){}}
+   e.target.value="";renderPh(i);save();
+  };
+  box.appendChild(row);renderPh(i);
+ });
+}
+
+function renderPh(i){
+ const ph=$("rows").children[i].querySelector(".ph");
+ ph.querySelectorAll("img").forEach(x=>x.remove());
+ const add=ph.querySelector(".add");
+ cur.rows[i].photos.forEach((src,k)=>{
+  const im=document.createElement("img");im.src=src;im.alt="Billede "+(k+1);
+  im.onclick=()=>lbOpen(i,k);ph.insertBefore(im,add);
+ });
+}
+
+function shrink(file){return new Promise((res,rej)=>{
+ const u=URL.createObjectURL(file),im=new Image();
+ im.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(im.width,im.height));
+  const c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+  c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.8))};
+ im.onerror=rej;im.src=u;})}
+
+function save(){
+ $("saved").textContent="Gemmer…";clearTimeout(timer);
+ timer=setTimeout(async()=>{if(!cur)return;cur.num=$("num").value.trim();cur.updated=Date.now();const ok=await put(cur);$("saved").textContent=ok===false?"IKKE gemt!":"Gemt ✓";checkSpace()},350);
+}
+$("num").oninput=save;
+
+$("new").onclick=async()=>{
+ const r={id:"r"+Date.now(),num:"",updated:Date.now(),rows:LABELS.map(()=>({text:"",photos:[]}))};
+ await put(r);openReport(r);window.scrollTo(0,0);
+};
+$("back").onclick=async()=>{clearTimeout(timer);if(cur){cur.num=$("num").value.trim();cur.updated=Date.now();await put(cur)}showList()};
+$("print").onclick=()=>{try{window.print()}catch(e){}};
+let dArm=false;
+$("del").onclick=async()=>{
+ if(!dArm){dArm=true;$("del").textContent="Tryk igen for at slette";setTimeout(()=>{dArm=false;$("del").textContent="Slet rapport"},3000);return}
+ dArm=false;clearTimeout(timer);await rm(cur.id);showList();
+};
+
+/* Lysbilledshow */
+let L={i:0,k:0},pArm=false;
+function lbShow(){
+ const ph=cur.rows[L.i].photos,im=$("li");
+ im.classList.remove("show");
+ setTimeout(()=>{im.src=ph[L.k];im.classList.add("show")},120);
+ $("lc").textContent=(L.k+1)+" / "+ph.length;
+ $("lp").classList.toggle("hide",ph.length<2);$("ln").classList.toggle("hide",ph.length<2);
+}
+function lbOpen(i,k){L={i,k};$("lb").classList.add("on");lbShow()}
+function lbClose(){$("lb").classList.remove("on");$("li").classList.remove("show")}
+function step(d){const n=cur.rows[L.i].photos.length;if(n<2)return;L.k=(L.k+d+n)%n;lbShow()}
+$("lx").onclick=lbClose;$("lp").onclick=()=>step(-1);$("ln").onclick=()=>step(1);
+$("lb").onclick=e=>{if(e.target===$("lb"))lbClose()};
+$("ld").onclick=()=>{
+ if(!pArm){pArm=true;$("ld").textContent="Tryk igen for at slette";setTimeout(()=>{pArm=false;$("ld").textContent="Slet billede"},3000);return}
+ pArm=false;$("ld").textContent="Slet billede";
+ const ph=cur.rows[L.i].photos;ph.splice(L.k,1);renderPh(L.i);save();
+ if(!ph.length)lbClose();else{L.k=Math.min(L.k,ph.length-1);lbShow()}
+};
+let sx=0;
+$("lb").addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
+$("lb").addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)step(d<0?1:-1)});
+document.addEventListener("keydown",e=>{if(!$("lb").classList.contains("on"))return;
+ if(e.key==="Escape")lbClose();if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+
+/* Sikkerhedskopi, plads og gendannelse */
+let LB=0,full=false,BK={rs:[]};try{LB=+localStorage.getItem("lastBackup")||0}catch(e){}
+const mb=n=>(n/1048576).toFixed(n<10485760?1:0).replace(".",",")+" MB";
+function note(t,bad){const m=$("msg");m.className="note"+(bad?" bad":"");m.textContent=t;m.onclick=()=>m.className="hide"}
+function warnFull(){full=true;const s=$("space");s.className="note bad";s.textContent="Pladsen er brugt op – den sidste ændring blev ikke gemt. Send en sikkerhedskopi til mail eller Google Drev, og slet derefter gamle billeder."}
+function updateBanner(n){
+ const b=$("bk");if(!n){b.className="hide";return}
+ const d=LB?Math.floor((Date.now()-LB)/864e5):null;
+ b.className="note"+(d===null||d>=7?" warn":"");
+ b.textContent=d===null?"Du har ikke lavet en sikkerhedskopi endnu. Tryk på “Sikkerhedskopi” og send den til din mail eller Google Drev.":d===0?"Sidste sikkerhedskopi: i dag.":"Sidste sikkerhedskopi: for "+d+(d===1?" dag":" dage")+" siden."+(d>=7?" Det er tid til en ny.":"");
+}
+async function checkSpace(){
+ if(full)return;const s=$("space");
+ try{const e=await navigator.storage.estimate(),free=e.quota-e.usage;
+  $("size").textContent="Appen fylder "+mb(e.usage)+" · ca. "+mb(free)+" ledig plads";
+  if(free<300*1048576||e.usage/e.quota>.8){s.className="note bad";s.textContent="Der er ved at være lidt plads. Send en sikkerhedskopi til mail eller Google Drev, og slet gamle billeder, før du tilføjer flere."}else s.className="hide";
+ }catch(e){}
+}
+async function initStorage(){try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}checkSpace()}
+
+function payload(){
+ const k=document.querySelector('input[name=k]:checked').value;
+ const rs=[...$("bl").querySelectorAll("input:checked")].map(x=>BK.rs[x.dataset.i]);
+ return{app:"opgangsrapporter",version:1,kind:k,saved:Date.now(),reports:rs.map(r=>({id:r.id,num:r.num,updated:r.updated,rows:r.rows.map(x=>{const o={};if(k!=="photos")o.text=x.text;if(k!=="text")o.photos=x.photos;return o})}))};
+}
+function bsize(){
+ const p=payload();let n=0;p.reports.forEach(r=>r.rows.forEach(x=>{n+=(x.text||"").length;(x.photos||[]).forEach(s=>n+=s.length)}));
+ $("bs").textContent=p.reports.length?"Filen bliver ca. "+mb(n):"Vælg mindst én opgang.";
+}
+$("bkb").onclick=async()=>{
+ const rs=(await all()).sort((a,b)=>b.updated-a.updated);BK.rs=rs;
+ if(!rs.length){note("Der er ingen rapporter at sikkerhedskopiere endnu.");return}
+ $("bl").innerHTML="";
+ rs.forEach((r,i)=>{const l=document.createElement("label");l.innerHTML='<input type="checkbox" checked>';l.firstChild.dataset.i=i;l.append("Opgang "+(r.num||"–"));$("bl").appendChild(l)});
+ $("bm").classList.remove("hide");bsize();
+};
+$("bm").addEventListener("change",bsize);
+$("bc").onclick=()=>$("bm").classList.add("hide");
+function mkFile(){const p=payload();return new File([JSON.stringify(p)],"opgangsrapporter-"+p.kind+"-"+new Date().toISOString().slice(0,10)+".json",{type:"application/json"})}
+function done(t){LB=Date.now();try{localStorage.setItem("lastBackup",LB)}catch(e){}$("bm").classList.add("hide");updateBanner(1);note(t)}
+async function saveFile(f){
+ try{const d=window.claude?await window.claude.use("downloads"):null;if(!d){const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();done("Filen er hentet til tabletten (Downloads). Husk også at sende den til mail eller Google Drev.");return}
+  await d.save({filename:f.name,data:f});done("Filen er gemt på tabletten. Husk også at sende den til mail eller Google Drev.")}
+ catch(e){if(e&&e.code==="declined")return;note("Filen kunne ikke gemmes her. Prøv at åbne appen i Chrome.",true)}
+}
+$("bdl").onclick=()=>{if(!payload().reports.length)return;saveFile(mkFile())};
+$("bsh").onclick=async()=>{
+ if(!payload().reports.length)return;const f=mkFile();
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Sikkerhedskopi opgangsrapporter"});done("Sikkerhedskopien er sendt videre.");return}}
+ catch(e){if(e&&e.name==="AbortError")return}
+ note("Deling er ikke mulig her, så filen gemmes på tabletten i stedet. Send den derefter til mail eller Drev.");saveFile(f);
+};
+$("rs").onclick=()=>$("rf").click();
+$("rf").onchange=async e=>{
+ const f=e.target.files[0];e.target.value="";if(!f)return;
+ try{const p=JSON.parse(await f.text());
+  if(p.app!=="opgangsrapporter"||!Array.isArray(p.reports))throw 0;
+  const ex=await all();let n=0;
+  for(const r of p.reports){
+   let o=ex.find(x=>x.id===r.id);
+   if(!o)o={id:r.id,num:r.num||"",updated:r.updated||Date.now(),rows:LABELS.map(()=>({text:"",photos:[]}))};
+   else if(p.kind!=="photos")o.num=r.num||"";
+   r.rows.slice(0,6).forEach((x,i)=>{if("text" in x)o.rows[i].text=x.text;if("photos" in x)o.rows[i].photos=x.photos});
+   await put(o);n++;
+  }
+  await showList();note("Gendannet "+n+(n===1?" opgang":" opgange")+" fra filen.");
+ }catch(err){note("Filen kunne ikke læses. Vælg en sikkerhedskopi lavet med denne app.",true)}
+};
+
+openDB().then(()=>{showList();initStorage()});
+</script>
+</body>
+</html>
