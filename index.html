@@ -51,6 +51,11 @@ textarea{width:100%;min-height:90px;font:inherit;padding:12px;border-radius:10px
 .md h2{margin:0 0 8px}.md label{display:block;padding:7px 0}
 .md input{width:22px;height:22px;vertical-align:middle;margin-right:8px}
 #bl{max-height:200px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px 12px;margin:6px 0}
+.err{color:var(--danger)!important;font-weight:600}
+.ok,.note.good{color:#1a7f37!important;font-weight:600}
+.note.good{border-color:#1a7f37;background:rgba(26,127,55,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ok,:root:not([data-theme="light"]) .note.good{color:#5fd08a!important}}
+:root[data-theme="dark"] .ok,:root[data-theme="dark"] .note.good{color:#5fd08a!important}
 .hide{display:none!important}
 @media print{
  body{background:#fff;color:#000;font-size:12pt}
@@ -69,7 +74,7 @@ textarea{width:100%;min-height:90px;font:inherit;padding:12px;border-radius:10px
  <section id="list">
   <h1>Opgangsrapporter</h1>
   <div id="bk" class="hide"></div>
-  <div class="bar"><button class="p" id="new">+ Opret rapport</button><span class="sp"></span><button id="bkb">Sikkerhedskopi</button><button id="rs">Gendan</button><input type="file" id="rf" class="hide"></div>
+  <div class="bar"><button class="p" id="new">+ Opret rapport</button><span class="sp"></span><button id="bkb">Sikkerhedskopi</button><button id="rs">Gendan</button><button id="kb">Sikkerhedsindstillinger</button><button id="lg"></button><input type="file" id="rf" class="hide"></div>
   <div id="items"></div><div class="muted" id="size"></div>
   <p class="muted" id="empty">Ingen rapporter endnu. Tryk på “Opret rapport” for at starte.</p>
  </section>
@@ -93,8 +98,33 @@ textarea{width:100%;min-height:90px;font:inherit;padding:12px;border-radius:10px
  <label><input type="radio" name="k" value="photos">Kun billeder</label>
  <div class="muted">Hvilke opgange?</div>
  <div id="bl"></div>
- <div class="muted" id="bs"></div>
- <div class="bar" style="margin-top:14px"><button class="p" id="bsh">Send / del (mail, Drev …)</button><button id="bdl">Gem på tablet</button><button id="bc">Annullér</button></div>
+ <div class="muted" id="bpl" style="margin-top:8px">Adgangskode (valgfri, men anbefalet)</div>
+ <div class="bar" style="margin:4px 0"><button id="bgen">Foreslå kode</button><button id="bshow">Vis kode</button></div>
+ <div id="bgv" class="note hide" style="font:600 22px/1.3 ui-monospace,monospace;letter-spacing:1px;user-select:all"></div>
+ <input type="password" id="bp" autocomplete="new-password" placeholder="Adgangskode" style="width:100%;height:auto;margin:4px 0;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)">
+ <input type="password" id="bp2" autocomplete="new-password" placeholder="Gentag adgangskode" style="width:100%;height:auto;margin:4px 0;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)">
+ <div class="muted">Glemmer du koden, kan filen ikke åbnes igen. Skriv den ned et sikkert sted.</div>
+ <div class="muted" id="bs" style="margin:8px 0"></div>
+ <div class="bar"><button class="p" id="bmk">Lav sikkerhedskopi</button><span id="bd" class="bar hide" style="margin:0"><button class="p" id="bsh">Del (mail, Drev …)</button><button id="bdl">Gem på enheden</button></span><button id="bc">Annullér</button></div>
+</div></div>
+
+<div class="md hide" id="pm"><div class="card"><h2>Filen er krypteret</h2>
+ <input type="password" id="rp" autocomplete="off" placeholder="Adgangskode" style="width:100%;height:auto;margin:4px 0;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)">
+ <div class="muted" id="pe"></div>
+ <div class="bar" style="margin-top:12px"><button id="prs">Vis</button><button class="p" id="pok">Gendan</button><button id="pc">Annullér</button></div>
+</div></div>
+
+<div class="md hide" id="cm"><div class="card"><h2>Sikkerhedsindstillinger</h2>
+ <div style="font-weight:700;margin:4px 0">Skift eller nulstil kode</div>
+ <div class="muted" id="ce0" style="margin-bottom:8px">Den nye kode bruges til alle nye sikkerhedskopier. Gamle filer kan stadig kun åbnes med den kode, de blev lavet med.</div>
+ <div class="bar" style="margin:4px 0"><button id="cgen">Foreslå kode</button><button id="cshow">Vis kode</button></div>
+ <div id="cgv" class="note hide" style="font:600 22px/1.3 ui-monospace,monospace;letter-spacing:1px;user-select:all"></div>
+ <input type="password" id="cp" autocomplete="new-password" placeholder="Ny kode (mindst 6 tegn)" style="width:100%;height:auto;margin:4px 0;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)">
+ <input type="password" id="cp2" autocomplete="new-password" placeholder="Gentag ny kode" style="width:100%;height:auto;margin:4px 0;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)">
+ <div class="muted" id="ce" style="margin:6px 0"></div>
+ <div class="note warn">Har du glemt den gamle kode? Rapporterne på enheden er der stadig. Gem en ny kode her, og lav derefter en ny sikkerhedskopi af alt med den nye kode. Så kan du slette de gamle filer.</div>
+ <div id="crs" class="hide"><div style="font-weight:700;margin:10px 0 4px">Stop kryptering</div><div class="muted" style="margin-bottom:8px">Nye sikkerhedskopier laves uden kode. Gamle krypterede filer kan stadig kun åbnes med den kode, de blev lavet med.</div><button class="d" id="crm">Fjern kode (stop kryptering)</button></div>
+ <div class="bar" style="margin-top:14px"><button class="p" id="cok">Gem ny kode</button><button id="cc">Annullér</button></div>
 </div></div>
 
 <div class="lb" id="lb">
@@ -108,6 +138,24 @@ textarea{width:100%;min-height:90px;font:inherit;padding:12px;border-radius:10px
 <script>
 const LABELS=["2 til venstre","2 til højre","1 til venstre","1 til højre","Stue til venstre","Stue til højre"];
 const $=s=>document.getElementById(s);
+let LANG="da";try{LANG=localStorage.getItem("lang")==="en"?"en":"da"}catch(e){}
+const EN={"Opgangsrapporter": "Hallway Reports", "+ Opret rapport": "+ Create report", "Sikkerhedskopi": "Backup", "Gendan": "Restore", "Sikkerhedsindstillinger": "Security settings", "Ingen rapporter endnu. Tryk på “Opret rapport” for at starte.": "No reports yet. Tap “Create report” to get started.", "← Tilbage": "← Back", "Udskriv / gem som PDF": "Print / save as PDF", "Slet rapport": "Delete report", "Opgang": "Hallway", "Nr.": "No.", "Hvad skal med?": "What should be included?", "Alt (tekst og billeder)": "Everything (text and photos)", "Kun rapporter (tekst)": "Reports only (text)", "Kun billeder": "Photos only", "Hvilke opgange?": "Which hallways?", "Adgangskode (valgfri, men anbefalet)": "Password (optional, but recommended)", "Foreslå kode": "Suggest code", "Vis kode": "Show code", "Skjul kode": "Hide code", "Adgangskode": "Password", "Gentag adgangskode": "Repeat password", "Glemmer du koden, kan filen ikke åbnes igen. Skriv den ned et sikkert sted.": "If you forget the code, the file can never be opened again. Write it down somewhere safe.", "Lav sikkerhedskopi": "Create backup", "Del (mail, Drev …)": "Share (email, Drive …)", "Gem på enheden": "Save to device", "Annullér": "Cancel", "Filen er krypteret": "The file is encrypted", "Vis": "Show", "Skjul": "Hide", "Den nye kode bruges til alle nye sikkerhedskopier. Gamle filer kan stadig kun åbnes med den kode, de blev lavet med.": "The new code is used for all new backups. Old files can still only be opened with the code they were made with.", "Skift eller nulstil kode": "Change or reset code", "Ny kode (mindst 6 tegn)": "New code (at least 6 characters)", "Gentag ny kode": "Repeat new code", "Har du glemt den gamle kode? Rapporterne på enheden er der stadig. Gem en ny kode her, og lav derefter en ny sikkerhedskopi af alt med den nye kode. Så kan du slette de gamle filer.": "Forgot the old code? Your reports are still on the device. Save a new code here, then make a new backup of everything with the new code. After that you can delete the old files.", "Gem ny kode": "Save new code", "Stop kryptering": "Stop encryption", "Nye sikkerhedskopier laves uden kode. Gamle krypterede filer kan stadig kun åbnes med den kode, de blev lavet med.": "New backups are made without a code. Old encrypted files can still only be opened with the code they were made with.", "Fjern kode (stop kryptering)": "Remove code (stop encryption)", "Tryk igen for at fjerne koden": "Tap again to remove the code", "Koden er fjernet. Nye sikkerhedskopier laves uden kode, medmindre du vælger en ny.": "Code removed. New backups are made without a code unless you choose a new one.", "Slet billede": "Delete photo", "Luk": "Close", "Forrige": "Previous", "Næste": "Next", "Åbn": "Open", "Skriv rapport eller note her…": "Write report or note here…", "📷 Tilføj billede": "📷 Add photo", "Gemmer…": "Saving…", "IKKE gemt!": "NOT saved!", "Gemt ✓": "Saved ✓", "Tryk igen for at slette": "Tap again to delete", "Pladsen er brugt op – den sidste ændring blev ikke gemt. Send en sikkerhedskopi til mail eller Google Drev, og slet derefter gamle billeder.": "Storage is full – the last change was not saved. Send a backup to email or Google Drive, then delete old photos.", "Du har ikke lavet en sikkerhedskopi endnu. Tryk på “Sikkerhedskopi” og send den til din mail eller Google Drev.": "You haven’t made a backup yet. Tap “Backup” and send it to your email or Google Drive.", "Sidste sikkerhedskopi: i dag.": "Last backup: today.", "Sidste sikkerhedskopi: for ": "Last backup: ", " dag": " day", " dage": " days", " siden.": " ago.", " Det er tid til en ny.": " Time for a new one.", "Appen fylder ": "The app uses ", " · ca. ": " · about ", " ledig plads": " free space", "Der er ved at være lidt plads. Send en sikkerhedskopi til mail eller Google Drev, og slet gamle billeder, før du tilføjer flere.": "Storage is running low. Send a backup to email or Google Drive, and delete old photos before adding more.", "Filen bliver ca. ": "The file will be about ", " (kan blive lidt mindre efter komprimering).": " (may be a bit smaller after compression).", "Vælg mindst én opgang.": "Select at least one hallway.", "Der er ingen rapporter at sikkerhedskopiere endnu.": "There are no reports to back up yet.", "Skriv koden ned, før du går videre. Uden koden kan filen ikke åbnes igen.": "Write the code down before you continue. Without it the file can never be opened again.", "Din faste kode": "Your fixed code", "Vælg en fast kode (valgfri, men anbefalet)": "Choose a fixed code (optional, but recommended)", "Du har en fast kode i dag.": "You currently have a fixed code.", "Du har ikke valgt en fast kode endnu.": "You haven’t chosen a fixed code yet.", "Skriv koden ned, før du trykker “Gem ny kode”.": "Write the code down before you tap “Save new code”.", "Koden skal være mindst 6 tegn.": "The code must be at least 6 characters.", "De to koder er ikke ens.": "The two codes don’t match.", "Gemmer …": "Saving …", "Din nye faste kode er gemt. Lav nu en ny sikkerhedskopi af alt, så den bruger den nye kode.": "Your new fixed code is saved. Now make a new backup of everything so it uses the new code.", "Skriv din faste kode for at fortsætte.": "Enter your fixed code to continue.", "Tjekker koden …": "Checking the code …", "Det er ikke din faste kode. Prøv igen. Har du glemt den, så tryk “Sikkerhedsindstillinger” på forsiden.": "That is not your fixed code. Try again. If you’ve forgotten it, tap “Security settings” on the front page.", "De to adgangskoder er ikke ens.": "The two passwords don’t match.", "Koden er rigtig ✓ ": "Code correct ✓ ", "Laver filen …": "Creating the file …", "Kunne ikke lave filen. Prøv at vælge færre opgange.": "Could not create the file. Try selecting fewer hallways.", "Filen er klar (": "The file is ready (", ", krypteret": ", encrypted", " Denne kode er nu din faste kode – skriv den ned.": " This code is now your fixed code – write it down.", " Tryk “Gem på enheden”, og del filen derfra (fx fra Filer eller Downloads).": " Tap “Save to device” and share the file from there (e.g. from Files or Downloads).", "Sikkerhedskopi opgangsrapporter": "Hallway reports backup", "Sikkerhedskopien er sendt videre.": "The backup was shared.", "Deling lykkedes ikke. Brug i stedet “Gem på enheden”.": "Sharing failed. Use “Save to device” instead.", "Filen er gemt i enhedens Downloads-mappe. Del den derfra til mail eller Google Drev.": "The file is saved in the device’s Downloads folder. Share it from there to email or Google Drive.", "Filen er gemt. Del den derefter til mail eller Google Drev.": "The file is saved. Then share it to email or Google Drive.", "Filen kunne ikke gemmes her.": "The file could not be saved here.", "Filen kunne ikke læses. Vælg en sikkerhedskopi lavet med denne app.": "The file could not be read. Choose a backup made with this app.", "Filen kunne ikke læses.": "The file could not be read.", "Forkert adgangskode, eller filen er beskadiget.": "Wrong password, or the file is damaged.", "Gendannet ": "Restored ", " opgang": " hallway", " opgange": " hallways", " fra filen.": " from the file.", " billede": " photo", " billeder": " photos", "2 til venstre": "2 left", "2 til højre": "2 right", "1 til venstre": "1 left", "1 til højre": "1 right", "Stue til venstre": "Ground floor left", "Stue til højre": "Ground floor right"};
+const RV={};for(const k in EN)RV[EN[k]]=k;
+function L(s){return LANG==="en"&&Object.prototype.hasOwnProperty.call(EN,s)?EN[s]:s}
+const NODES=[],ATTR=[],DYN=new Set();
+function st(el,t){el.__k=RV[t]||t;el.textContent=L(el.__k);DYN.add(el)}
+function reg(){
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>(!n.nodeValue.trim()||n.parentNode.closest("script"))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ let n;while(n=w.nextNode())NODES.push([n,n.nodeValue]);
+ ["placeholder","aria-label"].forEach(a=>document.querySelectorAll("["+a+"]").forEach(e=>ATTR.push([e,a,e.getAttribute(a)])));
+}
+function applyLang(){
+ document.documentElement.lang=LANG;document.title=L("Opgangsrapporter");
+ NODES.forEach(([n,o])=>{const t=o.trim();n.nodeValue=o.replace(t,()=>L(t))});
+ ATTR.forEach(([e,a,o])=>e.setAttribute(a,L(o)));
+ DYN.forEach(e=>e.textContent=L(e.__k));
+ $("lg").textContent=LANG==="en"?"🌐 Dansk":"🌐 English";
+}
 let db=null,mem=[],cur=null,timer=null;
 
 function openDB(){return new Promise(res=>{
@@ -132,9 +180,9 @@ async function showList(){
  rs.forEach(r=>{
   const n=r.rows.reduce((s,x)=>s+x.photos.length,0);
   const d=document.createElement("div");d.className="item";
-  d.innerHTML='<div class="t"><b></b><div class="muted"></div></div><button>Åbn</button>';
-  d.querySelector("b").textContent="Opgang "+(r.num||"–");
-  d.querySelector(".muted").textContent=new Date(r.updated).toLocaleString("da-DK",{dateStyle:"medium",timeStyle:"short"})+" · "+n+" billede"+(n===1?"":"r");
+  d.innerHTML='<div class="t"><b></b><div class="muted"></div></div><button>'+L("Åbn")+'</button>';
+  d.querySelector("b").textContent=L("Opgang")+" "+(r.num||"–");
+  d.querySelector(".muted").textContent=new Date(r.updated).toLocaleString(LANG==="en"?"en-GB":"da-DK",{dateStyle:"medium",timeStyle:"short"})+" · "+n+(n===1?L(" billede"):L(" billeder"));
   d.querySelector(".t").onclick=d.querySelector("button").onclick=()=>openReport(r);
   $("items").appendChild(d);
  });
@@ -142,12 +190,12 @@ async function showList(){
 
 function openReport(r){
  cur=r;$("list").classList.add("hide");$("edit").classList.remove("hide");
- $("num").value=r.num||"";$("saved").textContent="";$("del").textContent="Slet rapport";
+ $("num").value=r.num||"";$("saved").textContent="";st($("del"),L("Slet rapport"));
  const box=$("rows");box.innerHTML="";
  LABELS.forEach((l,i)=>{
   const row=document.createElement("div");row.className="row";
-  row.innerHTML='<h2></h2><textarea placeholder="Skriv rapport eller note her…"></textarea><div class="ph"><div class="add noprint"><button class="p">📷 Tilføj billede</button><input type="file" accept="image/*" multiple></div></div>';
-  row.querySelector("h2").textContent=l;
+  row.innerHTML='<h2></h2><textarea placeholder="'+L("Skriv rapport eller note her…")+'"></textarea><div class="ph"><div class="add noprint"><button class="p">'+L("📷 Tilføj billede")+'</button><input type="file" accept="image/*" multiple></div></div>';
+  row.querySelector("h2").textContent=L(l);
   const ta=row.querySelector("textarea");ta.value=r.rows[i].text;
   const grow=()=>{ta.style.height="auto";ta.style.height=Math.max(90,ta.scrollHeight)+"px"};
   ta.oninput=()=>{r.rows[i].text=ta.value;grow();save()};
@@ -178,8 +226,8 @@ function shrink(file){return new Promise((res,rej)=>{
  im.onerror=rej;im.src=u;})}
 
 function save(){
- $("saved").textContent="Gemmer…";clearTimeout(timer);
- timer=setTimeout(async()=>{if(!cur)return;cur.num=$("num").value.trim();cur.updated=Date.now();const ok=await put(cur);$("saved").textContent=ok===false?"IKKE gemt!":"Gemt ✓";checkSpace()},350);
+ sm("saved",L("Gemmer…"));clearTimeout(timer);
+ timer=setTimeout(async()=>{if(!cur)return;cur.num=$("num").value.trim();cur.updated=Date.now();const ok=await put(cur);sm("saved",ok===false?L("IKKE gemt!"):L("Gemt ✓"),ok===false?1:2);checkSpace()},350);
 }
 $("num").oninput=save;
 
@@ -191,29 +239,29 @@ $("back").onclick=async()=>{clearTimeout(timer);if(cur){cur.num=$("num").value.t
 $("print").onclick=()=>{try{window.print()}catch(e){}};
 let dArm=false;
 $("del").onclick=async()=>{
- if(!dArm){dArm=true;$("del").textContent="Tryk igen for at slette";setTimeout(()=>{dArm=false;$("del").textContent="Slet rapport"},3000);return}
+ if(!dArm){dArm=true;st($("del"),L("Tryk igen for at slette"));setTimeout(()=>{dArm=false;st($("del"),L("Slet rapport"))},3000);return}
  dArm=false;clearTimeout(timer);await rm(cur.id);showList();
 };
 
 /* Lysbilledshow */
-let L={i:0,k:0},pArm=false;
+let LX={i:0,k:0},pArm=false;
 function lbShow(){
- const ph=cur.rows[L.i].photos,im=$("li");
+ const ph=cur.rows[LX.i].photos,im=$("li");
  im.classList.remove("show");
- setTimeout(()=>{im.src=ph[L.k];im.classList.add("show")},120);
- $("lc").textContent=(L.k+1)+" / "+ph.length;
+ setTimeout(()=>{im.src=ph[LX.k];im.classList.add("show")},120);
+ $("lc").textContent=(LX.k+1)+" / "+ph.length;
  $("lp").classList.toggle("hide",ph.length<2);$("ln").classList.toggle("hide",ph.length<2);
 }
-function lbOpen(i,k){L={i,k};$("lb").classList.add("on");lbShow()}
+function lbOpen(i,k){LX={i,k};$("lb").classList.add("on");lbShow()}
 function lbClose(){$("lb").classList.remove("on");$("li").classList.remove("show")}
-function step(d){const n=cur.rows[L.i].photos.length;if(n<2)return;L.k=(L.k+d+n)%n;lbShow()}
+function step(d){const n=cur.rows[LX.i].photos.length;if(n<2)return;LX.k=(LX.k+d+n)%n;lbShow()}
 $("lx").onclick=lbClose;$("lp").onclick=()=>step(-1);$("ln").onclick=()=>step(1);
 $("lb").onclick=e=>{if(e.target===$("lb"))lbClose()};
 $("ld").onclick=()=>{
- if(!pArm){pArm=true;$("ld").textContent="Tryk igen for at slette";setTimeout(()=>{pArm=false;$("ld").textContent="Slet billede"},3000);return}
- pArm=false;$("ld").textContent="Slet billede";
- const ph=cur.rows[L.i].photos;ph.splice(L.k,1);renderPh(L.i);save();
- if(!ph.length)lbClose();else{L.k=Math.min(L.k,ph.length-1);lbShow()}
+ if(!pArm){pArm=true;st($("ld"),L("Tryk igen for at slette"));setTimeout(()=>{pArm=false;st($("ld"),L("Slet billede"))},3000);return}
+ pArm=false;st($("ld"),L("Slet billede"));
+ const ph=cur.rows[LX.i].photos;ph.splice(LX.k,1);renderPh(LX.i);save();
+ if(!ph.length)lbClose();else{LX.k=Math.min(LX.k,ph.length-1);lbShow()}
 };
 let sx=0;
 $("lb").addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
@@ -224,72 +272,167 @@ document.addEventListener("keydown",e=>{if(!$("lb").classList.contains("on"))ret
 /* Sikkerhedskopi, plads og gendannelse */
 let LB=0,full=false,BK={rs:[]};try{LB=+localStorage.getItem("lastBackup")||0}catch(e){}
 const mb=n=>(n/1048576).toFixed(n<10485760?1:0).replace(".",",")+" MB";
-function note(t,bad){const m=$("msg");m.className="note"+(bad?" bad":"");m.textContent=t;m.onclick=()=>m.className="hide"}
-function warnFull(){full=true;const s=$("space");s.className="note bad";s.textContent="Pladsen er brugt op – den sidste ændring blev ikke gemt. Send en sikkerhedskopi til mail eller Google Drev, og slet derefter gamle billeder."}
+function note(t,bad){const m=$("msg");m.className="note"+(bad===2?" good":bad?" bad":"");m.textContent=t;m.onclick=()=>m.className="hide"}
+function warnFull(){full=true;const s=$("space");s.className="note bad";s.textContent=L("Pladsen er brugt op – den sidste ændring blev ikke gemt. Send en sikkerhedskopi til mail eller Google Drev, og slet derefter gamle billeder.")}
 function updateBanner(n){
  const b=$("bk");if(!n){b.className="hide";return}
  const d=LB?Math.floor((Date.now()-LB)/864e5):null;
  b.className="note"+(d===null||d>=7?" warn":"");
- b.textContent=d===null?"Du har ikke lavet en sikkerhedskopi endnu. Tryk på “Sikkerhedskopi” og send den til din mail eller Google Drev.":d===0?"Sidste sikkerhedskopi: i dag.":"Sidste sikkerhedskopi: for "+d+(d===1?" dag":" dage")+" siden."+(d>=7?" Det er tid til en ny.":"");
+ b.textContent=d===null?L("Du har ikke lavet en sikkerhedskopi endnu. Tryk på “Sikkerhedskopi” og send den til din mail eller Google Drev."):d===0?L("Sidste sikkerhedskopi: i dag."):L("Sidste sikkerhedskopi: for ")+d+(d===1?L(" dag"):L(" dage"))+L(" siden.")+(d>=7?L(" Det er tid til en ny."):"");
 }
 async function checkSpace(){
  if(full)return;const s=$("space");
  try{const e=await navigator.storage.estimate(),free=e.quota-e.usage;
-  $("size").textContent="Appen fylder "+mb(e.usage)+" · ca. "+mb(free)+" ledig plads";
-  if(free<300*1048576||e.usage/e.quota>.8){s.className="note bad";s.textContent="Der er ved at være lidt plads. Send en sikkerhedskopi til mail eller Google Drev, og slet gamle billeder, før du tilføjer flere."}else s.className="hide";
+  $("size").textContent=L("Appen fylder ")+mb(e.usage)+L(" · ca. ")+mb(free)+L(" ledig plads");
+  if(free<300*1048576||e.usage/e.quota>.8){s.className="note bad";s.textContent=L("Der er ved at være lidt plads. Send en sikkerhedskopi til mail eller Google Drev, og slet gamle billeder, før du tilføjer flere.")}else s.className="hide";
  }catch(e){}
 }
 async function initStorage(){try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}checkSpace()}
 
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=u=>{let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function gz(u,pk){return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new(pk?CompressionStream:DecompressionStream)("gzip"))).arrayBuffer())}
+async function mkKey(pw,salt){const m=await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:250000,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function pack(obj,pw){
+ const u=await gz(enc.encode(JSON.stringify(obj)),1);
+ if(!pw)return"OPGBAK1:P:"+b64(u);
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},await mkKey(pw,salt),u));
+ const o=new Uint8Array(28+c.length);o.set(salt);o.set(iv,16);o.set(c,28);return"OPGBAK1:E:"+b64(o);
+}
+async function unpack(t,pw){
+ t=t.trim();if(t[0]==="{")return JSON.parse(t);
+ const [h,m,d]=t.split(":");if(h!=="OPGBAK1")throw 0;
+ let u=unb64(d);
+ if(m==="E")u=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:u.slice(16,28)},await mkKey(pw||"",u.slice(0,16)),u.slice(28)));
+ return JSON.parse(dec.decode(await gz(u,0)));
+}
+
+let FILE=null,PEND=null;
 function payload(){
  const k=document.querySelector('input[name=k]:checked').value;
  const rs=[...$("bl").querySelectorAll("input:checked")].map(x=>BK.rs[x.dataset.i]);
  return{app:"opgangsrapporter",version:1,kind:k,saved:Date.now(),reports:rs.map(r=>({id:r.id,num:r.num,updated:r.updated,rows:r.rows.map(x=>{const o={};if(k!=="photos")o.text=x.text;if(k!=="text")o.photos=x.photos;return o})}))};
 }
+function sm(id,t,k){const e=$(id);e.textContent=t;e.classList.toggle("err",k===1);e.classList.toggle("ok",k===2)}
 function bsize(){
  const p=payload();let n=0;p.reports.forEach(r=>r.rows.forEach(x=>{n+=(x.text||"").length;(x.photos||[]).forEach(s=>n+=s.length)}));
- $("bs").textContent=p.reports.length?"Filen bliver ca. "+mb(n):"Vælg mindst én opgang.";
+ $("bs").classList.remove("err","ok");$("bs").textContent=p.reports.length?L("Filen bliver ca. ")+mb(n)+L(" (kan blive lidt mindre efter komprimering)."):L("Vælg mindst én opgang.");
 }
+function reset(){FILE=null;$("bd").classList.add("hide");$("bmk").classList.remove("hide")}
+function closeB(){FILE=null;$("bp").value="";$("bp2").value="";$("bgv").classList.add("hide");$("bp").type=$("bp2").type="password";st($("bshow"),L("Vis kode"));$("bm").classList.add("hide")}
 $("bkb").onclick=async()=>{
  const rs=(await all()).sort((a,b)=>b.updated-a.updated);BK.rs=rs;
- if(!rs.length){note("Der er ingen rapporter at sikkerhedskopiere endnu.");return}
+ if(!rs.length){note(L("Der er ingen rapporter at sikkerhedskopiere endnu."));return}
  $("bl").innerHTML="";
- rs.forEach((r,i)=>{const l=document.createElement("label");l.innerHTML='<input type="checkbox" checked>';l.firstChild.dataset.i=i;l.append("Opgang "+(r.num||"–"));$("bl").appendChild(l)});
- $("bm").classList.remove("hide");bsize();
+ rs.forEach((r,i)=>{const l=document.createElement("label");l.innerHTML='<input type="checkbox" checked>';l.firstChild.dataset.i=i;l.append(L("Opgang")+" "+(r.num||"–"));$("bl").appendChild(l)});
+ $("bp").value="";$("bp2").value="";reset();modeB();$("bm").classList.remove("hide");bsize();
 };
-$("bm").addEventListener("change",bsize);
-$("bc").onclick=()=>$("bm").classList.add("hide");
-function mkFile(){const p=payload();return new File([JSON.stringify(p)],"opgangsrapporter-"+p.kind+"-"+new Date().toISOString().slice(0,10)+".json",{type:"application/json"})}
-function done(t){LB=Date.now();try{localStorage.setItem("lastBackup",LB)}catch(e){}$("bm").classList.add("hide");updateBanner(1);note(t)}
-async function saveFile(f){
- try{const d=window.claude?await window.claude.use("downloads"):null;if(!d){const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();done("Filen er hentet til tabletten (Downloads). Husk også at sende den til mail eller Google Drev.");return}
-  await d.save({filename:f.name,data:f});done("Filen er gemt på tabletten. Husk også at sende den til mail eller Google Drev.")}
- catch(e){if(e&&e.code==="declined")return;note("Filen kunne ikke gemmes her. Prøv at åbne appen i Chrome.",true)}
-}
-$("bdl").onclick=()=>{if(!payload().reports.length)return;saveFile(mkFile())};
+$("bm").addEventListener("input",()=>{reset();bsize();$("bp").style.borderColor=""});
+$("bc").onclick=closeB;
+function done(t){LB=Date.now();try{localStorage.setItem("lastBackup",LB)}catch(e){}closeB();updateBanner(1);note(t,2)}
+const AL="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789",SY="#!?+=%";
+function rnd(n){const a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;do crypto.getRandomValues(a);while(a[0]>=lim);return a[0]%n}
+$("bgen").onclick=()=>{
+ const g=[0,1,2].map(()=>[0,1,2,3].map(()=>AL[rnd(AL.length)]).join(""));
+ const c=g[0]+SY[rnd(SY.length)]+g[1]+SY[rnd(SY.length)]+g[2];
+ $("bp").value=$("bp2").value=c;$("bgv").textContent=c;$("bgv").classList.remove("hide");reset();
+ sm("bs",L("Skriv koden ned, før du går videre. Uden koden kan filen ikke åbnes igen."));
+};
+$("bshow").onclick=()=>{const t=$("bp").type==="password";$("bp").type=$("bp2").type=t?"text":"password";st($("bshow"),t?L("Skjul kode"):L("Vis kode"))};
+$("prs").onclick=()=>{const t=$("rp").type==="password";$("rp").type=t?"text":"password";st($("prs"),t?L("Skjul"):L("Vis"))};
+let CHK=null;try{CHK=JSON.parse(localStorage.getItem("codeCheck")||"null")}catch(e){}
+async function mkCheck(pw,salt){const m=await crypto.subtle.importKey("raw",enc.encode("chk:"+pw),"PBKDF2",false,["deriveBits"]);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:250000,hash:"SHA-256"},m,256)))}
+async function setCheck(pw){const salt=crypto.getRandomValues(new Uint8Array(16));CHK={s:b64(salt),h:await mkCheck(pw,salt)};try{localStorage.setItem("codeCheck",JSON.stringify(CHK))}catch(e){}}
+async function okCheck(pw){return !!CHK&&await mkCheck(pw,unb64(CHK.s))===CHK.h}
+function modeB(){const h=!!CHK;st($("bpl"),h?L("Din faste kode"):L("Vælg en fast kode (valgfri, men anbefalet)"));$("bp2").classList.toggle("hide",h);$("bgen").classList.toggle("hide",h)}
+function newCode(){const g=[0,1,2].map(()=>[0,1,2,3].map(()=>AL[rnd(AL.length)]).join(""));return g[0]+SY[rnd(SY.length)]+g[1]+SY[rnd(SY.length)]+g[2]}
+$("kb").onclick=()=>{$("crs").classList.toggle("hide",!CHK);$("cp").value=$("cp2").value="";$("cgv").classList.add("hide");sm("ce",CHK?L("Du har en fast kode i dag."):L("Du har ikke valgt en fast kode endnu."));$("cm").classList.remove("hide")};
+$("cgen").onclick=()=>{const c=newCode();$("cp").value=$("cp2").value=c;$("cgv").textContent=c;$("cgv").classList.remove("hide");sm("ce",L("Skriv koden ned, før du trykker “Gem ny kode”."))};
+$("cshow").onclick=()=>{const t=$("cp").type==="password";$("cp").type=$("cp2").type=t?"text":"password";st($("cshow"),t?L("Skjul kode"):L("Vis kode"))};
+$("cc").onclick=()=>$("cm").classList.add("hide");
+$("cok").onclick=async()=>{
+ const a=$("cp").value;
+ if(a.length<6){sm("ce",L("Koden skal være mindst 6 tegn."),1);return}
+ if(a!==$("cp2").value){sm("ce",L("De to koder er ikke ens."),1);return}
+ sm("ce",L("Gemmer …"),2);await setCheck(a);
+ $("cm").classList.add("hide");$("cp").type=$("cp2").type="password";st($("cshow"),L("Vis kode"));
+ note(L("Din nye faste kode er gemt. Lav nu en ny sikkerhedskopi af alt, så den bruger den nye kode."),2);
+};
+$("bmk").onclick=async()=>{
+ const p=payload();if(!p.reports.length)return;
+ const pw=$("bp").value;let fresh=false;
+ if(CHK){
+  if(!pw){sm("bs",L("Skriv din faste kode for at fortsætte."),1);$("bp").style.borderColor="var(--danger)";return}
+  sm("bs",L("Tjekker koden …"));
+  if(!await okCheck(pw)){sm("bs",L("Det er ikke din faste kode. Prøv igen. Har du glemt den, så tryk “Sikkerhedsindstillinger” på forsiden."),1);$("bp").style.borderColor="var(--danger)";return}
+ }else if(pw){
+  if(pw.length<6){sm("bs",L("Koden skal være mindst 6 tegn."),1);return}
+  if(pw!==$("bp2").value){sm("bs",L("De to adgangskoder er ikke ens."),1);return}
+  fresh=true;
+ }
+ if(CHK)$("bp").style.borderColor="#1a7f37";sm("bs",(CHK?L("Koden er rigtig ✓ "):"")+L("Laver filen …"),2);
+ try{
+  const t=await pack(p,pw);
+  FILE=new File([t],"opgangsrapporter-"+p.kind+"-"+new Date().toISOString().slice(0,10)+(pw?"-krypteret":"")+".txt",{type:"text/plain"});
+  if(fresh)await setCheck(pw);
+ }catch(e){sm("bs",L("Kunne ikke lave filen. Prøv at vælge færre opgange."),1);return}
+ sm("bs",L("Filen er klar (")+mb(FILE.size)+(pw?L(", krypteret"):"")+")."+(fresh?L(" Denne kode er nu din faste kode – skriv den ned."):""),2);
+ let can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[FILE]}))}catch(e){}
+ $("bsh").classList.toggle("hide",!can);
+ $("bd").classList.remove("hide");$("bmk").classList.add("hide");
+ if(!can)$("bs").textContent+=L(" Tryk “Gem på enheden”, og del filen derfra (fx fra Filer eller Downloads).");
+};
 $("bsh").onclick=async()=>{
- if(!payload().reports.length)return;const f=mkFile();
- try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Sikkerhedskopi opgangsrapporter"});done("Sikkerhedskopien er sendt videre.");return}}
- catch(e){if(e&&e.name==="AbortError")return}
- note("Deling er ikke mulig her, så filen gemmes på tabletten i stedet. Send den derefter til mail eller Drev.");saveFile(f);
+ if(!FILE)return;
+ try{await navigator.share({files:[FILE],title:L("Sikkerhedskopi opgangsrapporter")});done(L("Sikkerhedskopien er sendt videre."))}
+ catch(e){if(e&&e.name==="AbortError")return;note(L("Deling lykkedes ikke. Brug i stedet “Gem på enheden”."),true)}
 };
+$("bdl").onclick=async()=>{
+ if(!FILE)return;const f=FILE;
+ try{const d=window.claude?await window.claude.use("downloads"):null;
+  if(!d){const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();done(L("Filen er gemt i enhedens Downloads-mappe. Del den derfra til mail eller Google Drev."));return}
+  await d.save({filename:f.name,data:f});done(L("Filen er gemt. Del den derefter til mail eller Google Drev."))}
+ catch(e){if(e&&e.code==="declined")return;note(L("Filen kunne ikke gemmes her."),true)}
+};
+
+async function restore(p){
+ if(p.app!=="opgangsrapporter"||!Array.isArray(p.reports))throw 0;
+ const ex=await all();let n=0;
+ for(const r of p.reports){
+  let o=ex.find(x=>x.id===r.id);
+  if(!o)o={id:r.id,num:r.num||"",updated:r.updated||Date.now(),rows:LABELS.map(()=>({text:"",photos:[]}))};
+  else if(p.kind!=="photos")o.num=r.num||"";
+  r.rows.slice(0,6).forEach((x,i)=>{if("text" in x)o.rows[i].text=x.text;if("photos" in x)o.rows[i].photos=x.photos});
+  await put(o);n++;
+ }
+ await showList();note(L("Gendannet ")+n+(n===1?L(" opgang"):L(" opgange"))+L(" fra filen."),2);
+}
 $("rs").onclick=()=>$("rf").click();
 $("rf").onchange=async e=>{
  const f=e.target.files[0];e.target.value="";if(!f)return;
- try{const p=JSON.parse(await f.text());
-  if(p.app!=="opgangsrapporter"||!Array.isArray(p.reports))throw 0;
-  const ex=await all();let n=0;
-  for(const r of p.reports){
-   let o=ex.find(x=>x.id===r.id);
-   if(!o)o={id:r.id,num:r.num||"",updated:r.updated||Date.now(),rows:LABELS.map(()=>({text:"",photos:[]}))};
-   else if(p.kind!=="photos")o.num=r.num||"";
-   r.rows.slice(0,6).forEach((x,i)=>{if("text" in x)o.rows[i].text=x.text;if("photos" in x)o.rows[i].photos=x.photos});
-   await put(o);n++;
-  }
-  await showList();note("Gendannet "+n+(n===1?" opgang":" opgange")+" fra filen.");
- }catch(err){note("Filen kunne ikke læses. Vælg en sikkerhedskopi lavet med denne app.",true)}
+ try{const t=await f.text();
+  if(t.startsWith("OPGBAK1:E:")){PEND=t;$("rp").value="";$("pe").textContent="";$("pm").classList.remove("hide");return}
+  await restore(await unpack(t));
+ }catch(err){note(L("Filen kunne ikke læses. Vælg en sikkerhedskopi lavet med denne app."),true)}
 };
+$("pok").onclick=async()=>{
+ let p;try{p=await unpack(PEND,$("rp").value)}catch(e){sm("pe",L("Forkert adgangskode, eller filen er beskadiget."),1);return}
+ $("pm").classList.add("hide");PEND=null;
+ try{await restore(p)}catch(e){note(L("Filen kunne ikke læses."),true)}
+};
+$("pc").onclick=()=>{PEND=null;$("pm").classList.add("hide")};
 
+let rmArm=false;
+$("crm").onclick=()=>{
+ if(!rmArm){rmArm=true;st($("crm"),"Tryk igen for at fjerne koden");setTimeout(()=>{rmArm=false;st($("crm"),"Fjern kode (stop kryptering)")},4000);return}
+ rmArm=false;CHK=null;try{localStorage.removeItem("codeCheck")}catch(e){}
+ st($("crm"),"Fjern kode (stop kryptering)");$("cm").classList.add("hide");
+ note(L("Koden er fjernet. Nye sikkerhedskopier laves uden kode, medmindre du vælger en ny."),2);
+};
+$("lg").onclick=()=>{LANG=LANG==="en"?"da":"en";try{localStorage.setItem("lang",LANG)}catch(e){}applyLang();if(cur)openReport(cur);else showList()};
+reg();applyLang();
 openDB().then(()=>{showList();initStorage()});
 </script>
 </body>
